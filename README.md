@@ -109,3 +109,11 @@ trajectories shipped in the public submission template.
 ## License
 
 Apache-2.0. See `LICENSE`.
+
+---
+
+## Kontakt
+
+Fragen, Fehlerberichte, Sponsoring: **openamer-max@proton.me**
+
+Unterstützen: [PayPal](https://www.paypal.com/qrcodes/p2pqrc/BVZD4HRJ9G6YG) · [Website](https://openamer-max.github.io/)
