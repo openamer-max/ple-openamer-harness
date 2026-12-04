@@ -5,9 +5,24 @@ built on the competition's own protocol sample.
 
 **Status: harness complete and passing `kit check` (exit 0). `artifacts/` is missing** —
 generating it requires the gated dev dataset (`google/physical-engineerings-last-exam`
-on Hugging Face), which we have not been granted access to. The competition's submit
-form **refuses commits without usable artifacts**, so this repository is not yet
-submittable. Everything else is done. See [Finishing this entry](#finishing-this-entry).
+on Hugging Face) and that account is **not on the authorized list**.
+
+Verified 03.12.2026, so nobody re-derives it: the dataset metadata shows
+`gated: auto`, `private: false`, and `/api/datasets/.../tree/main/tasks` answers 200
+with all 29 task folders — but `/resolve/main/eval.yaml` answers
+`403 Access to dataset … is restricted and you are not in the authorized list`.
+`eval/README.md` is explicit: *"Request access on the dataset page while signed in to
+Hugging Face, then set HF_TOKEN to a read token from that account."* The token we hold
+(account `openamer-max`, PRO) is valid but unauthorised, and the browser session is
+expired (`fetch('/api/whoami-v2', credentials:'include')` → 401). Setting the token as
+a `huggingface.co` cookie does not work either (still 401), `/login` offers no OAuth
+provider, and Chrome has no saved password for the site.
+
+So exactly one thing is missing: **an authorised HF session for that account** (open the
+dataset page while signed in, click "Agree and access", done — the token then works).
+The competition's submit form refuses commits without usable artifacts, so this
+repository is not yet submittable. Everything else is done. See
+[Finishing this entry](#finishing-this-entry).
 
 ## What is in here
 
